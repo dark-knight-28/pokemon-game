@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Debug Info</title>
+    <style>
+        body {
+            font-family: monospace;
+            padding: 20px;
+            background: #1e1e1e;
+            color: #00ff00;
+        }
+        pre {
+            background: #000;
+            padding: 10px;
+            border: 1px solid #00ff00;
+        }
+    </style>
+</head>
+<body>
+    <h1>Pokemon Game Debug</h1>
+    <h2>Instructions to Debug:</h2>
+    <ol>
+        <li>Open the game at: <a href="http://localhost:8000" target="_blank">http://localhost:8000</a></li>
+        <li>Press F12 to open Developer Tools</li>
+        <li>Go to "Console" tab</li>
+        <li>Look for RED error messages</li>
+    </ol>
+
+    <h2>Common Issues & Solutions:</h2>
+
+    <h3>❌ Can't interact with NPCs:</h3>
+    <pre>
+✅ Solution 1: Did you choose a starter monster?
+   - Press ENTER to start
+   - Press SPACE to skip through slideshow
+   - Walk to the NPC at the bottom (use arrow keys)
+   - Press SPACE to talk to them
+   - Choose your starter monster
+
+✅ Solution 2: Check Browser Console (F12)
+   - Look for errors mentioning: "GAME_CONFIG", "uiHelpers", "visualEffects"
+   - If you see these errors, refresh the page (Ctrl+F5)
+
+✅ Solution 3: Are you close enough to NPC?
+   - Walk RIGHT UP to the NPC sprite
+   - Make sure player is touching the NPC
+   - Then press SPACE
+    </pre>
+
+    <h3>❌ Game won't start:</h3>
+    <pre>
+✅ Press ENTER to start
+✅ Then press SPACE to advance through story slides
+✅ After all slides, you'll be in the game world
+    </pre>
+
+    <h3>❌ Blank screen:</h3>
+    <pre>
+✅ Hard refresh: Ctrl + Shift + R (or Cmd + Shift + R on Mac)
+✅ Clear cache and reload
+    </pre>
+
+    <h2>Game Controls:</h2>
+    <pre>
+ENTER     - Start game
+SPACE     - Interact / Confirm / Next slide
+Arrow Keys - Move player
+M         - Open menu
+ESC       - Cancel / Go back
+    </pre>
+
+    <h2>NPC Interaction Test:</h2>
+    <p>Open browser console (F12) and paste this to check game state:</p>
+    <pre>
+console.log('Game Started:', gameStarted);
+console.log('NPCs:', npcs);
+console.log('Player Position:', window.player ? {x: window.player.x, y: window.player.y} : 'No player');
+console.log('Map:', window.map ? 'Loaded' : 'Not loaded');
+console.log('Player Monsters:', playerMonsters.length);
+    </pre>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="css/style.css?v=2">
+    <title>Ancient Monster - Pokémon-style 2D Game</title>
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="gameCanvas" width="640" height="480"></canvas>
+    </div>
+
+    <!-- Mobile Touch Controls -->
+    <div id="mobile-controls">
+        <!-- D-Pad -->
+        <div class="dpad-container">
+            <div class="dpad-btn dpad-up" data-key="ArrowUp">▲</div>
+            <div class="dpad-btn dpad-down" data-key="ArrowDown">▼</div>
+            <div class="dpad-btn dpad-left" data-key="ArrowLeft">◀</div>
+            <div class="dpad-btn dpad-right" data-key="ArrowRight">▶</div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            <button class="action-btn" data-key=" ">A</button>
+            <button class="action-btn escape" data-key="Escape">B</button>
+        </div>
+    </div>
+    <script src="js/config.js?v=7"></script>
+    <script src="js/utils.js?v=10"></script>
+    <script src="js/npc.js?v=7"></script>
+    <script src="js/menu.js?v=8"></script>
+    <script src="js/selectmenu.js?v=7"></script>
+    <script src="js/item.js?v=7"></script>
+    <script src="js/skill.js?v=8"></script>
+    <script src="js/bag.js?v=7"></script>
+    <script src="js/monster.js?v=9"></script>
+    <script src="js/messageBox.js?v=7"></script>
+    <script src="js/battle.js?v=16"></script>
+    <script src="js/collision.js?v=7"></script>
+    <!-- <script src="js/game.js"></script> -->
+    <script src="js/player.js?v=7"></script>
+    <script src="js/map.js?v=7"></script>
+    <script src="js/main.js?v=17"></script>
+    <script src="js/mobileControls.js?v=2"></script>
+</body>
+</html>

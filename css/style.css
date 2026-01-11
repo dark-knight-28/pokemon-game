@@ -1,0 +1,305 @@
+/* Pokemon Game - Styles */
+
+/* Import pixel font */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+/* Reset and base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  font-family: 'Press Start 2P', monospace;
+  overflow: hidden;
+}
+
+/* Game container */
+#game-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100vh;
+  padding: 20px;
+}
+
+/* Canvas styling */
+#gameCanvas {
+  border: 4px solid #2c3e50;
+  box-shadow: 0 10px 50px rgba(0, 0, 0, 0.5);
+  background: #000;
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+  max-width: 100%;
+  max-height: calc(100vh - 40px);
+  width: auto;
+  height: auto;
+  aspect-ratio: 4/3;
+  object-fit: contain;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  body {
+    padding: 10px;
+  }
+
+  #gameCanvas {
+    border-width: 2px;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 5px;
+  }
+
+  #gameCanvas {
+    border-width: 1px;
+  }
+}
+
+/* Portrait mode on mobile */
+@media (orientation: portrait) and (max-width: 768px) {
+  #gameCanvas {
+    width: 100vw;
+    height: auto;
+    max-height: calc(100vh - 220px);
+  }
+
+  #game-container {
+    padding: 10px;
+    align-items: flex-start;
+    padding-top: 20px;
+  }
+}
+
+/* Landscape mode optimization */
+@media (orientation: landscape) and (max-width: 1024px) {
+  #gameCanvas {
+    max-height: calc(100vh - 40px);
+    width: auto;
+  }
+
+  #mobile-controls {
+    height: 160px;
+  }
+
+  .dpad-container {
+    bottom: 10px;
+    width: 120px;
+    height: 120px;
+  }
+
+  .dpad-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .dpad-up, .dpad-down {
+    left: 41px;
+  }
+
+  .dpad-left, .dpad-right {
+    top: 41px;
+  }
+
+  .action-buttons {
+    bottom: 15px;
+  }
+
+  .action-btn {
+    width: 50px;
+    height: 50px;
+    font-size: 10px;
+  }
+}
+
+/* Loading screen (optional) */
+.loading {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 12px;
+  text-align: center;
+}
+
+/* Mobile touch controls */
+#mobile-controls {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 200px;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+/* D-Pad container */
+.dpad-container {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  width: 140px;
+  height: 140px;
+  pointer-events: all;
+}
+
+/* D-Pad buttons */
+.dpad-btn {
+  position: absolute;
+  width: 45px;
+  height: 45px;
+  background: rgba(255, 255, 255, 0.3);
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+  user-select: none;
+  touch-action: none;
+  backdrop-filter: blur(10px);
+  transition: all 0.1s;
+}
+
+.dpad-btn:active {
+  background: rgba(255, 255, 255, 0.6);
+  transform: scale(0.95);
+}
+
+.dpad-up {
+  top: 0;
+  left: 47px;
+}
+
+.dpad-down {
+  bottom: 0;
+  left: 47px;
+}
+
+.dpad-left {
+  top: 47px;
+  left: 0;
+}
+
+.dpad-right {
+  top: 47px;
+  right: 0;
+}
+
+/* Action buttons container */
+.action-buttons {
+  position: absolute;
+  bottom: 30px;
+  right: 20px;
+  pointer-events: all;
+}
+
+/* Action button styles */
+.action-btn {
+  width: 60px;
+  height: 60px;
+  background: rgba(76, 175, 80, 0.4);
+  border: 3px solid rgba(76, 175, 80, 0.8);
+  border-radius: 50%;
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 15px;
+  user-select: none;
+  touch-action: none;
+  backdrop-filter: blur(10px);
+  transition: all 0.1s;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.action-btn:active {
+  background: rgba(76, 175, 80, 0.7);
+  transform: scale(0.95);
+}
+
+.action-btn.escape {
+  background: rgba(244, 67, 54, 0.4);
+  border-color: rgba(244, 67, 54, 0.8);
+}
+
+.action-btn.escape:active {
+  background: rgba(244, 67, 54, 0.7);
+}
+
+/* Show controls on mobile/tablet */
+@media (max-width: 1024px) {
+  #mobile-controls {
+    display: block;
+  }
+}
+
+/* Adjust for very small screens */
+@media (max-width: 480px) {
+  .dpad-container {
+    width: 120px;
+    height: 120px;
+    bottom: 10px;
+    left: 10px;
+  }
+
+  .dpad-btn {
+    width: 38px;
+    height: 38px;
+    font-size: 16px;
+  }
+
+  .dpad-up, .dpad-down {
+    left: 41px;
+  }
+
+  .dpad-left, .dpad-right {
+    top: 41px;
+  }
+
+  .action-buttons {
+    bottom: 20px;
+    right: 10px;
+  }
+
+  .action-btn {
+    width: 50px;
+    height: 50px;
+    font-size: 10px;
+    margin-left: 10px;
+  }
+}
+
+/* Prevent text selection on touch */
+body {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Better canvas scaling */
+#gameCanvas {
+  display: block;
+  touch-action: none;
+}
